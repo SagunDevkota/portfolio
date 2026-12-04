@@ -496,8 +496,12 @@
                             </div>
                         </div>
 
-                        <!-- Without JS this falls back to a plain mailto submission -->
-                        <form class="contact-form" id="contact-form" action="mailto:sagundevkota07@gmail.com" method="post" enctype="text/plain">
+                        <!-- main.js turns the submit into a pre-filled email; no action attribute, so
+                             browsers don't flag a non-secure (mailto:) form submission -->
+                        <form class="contact-form" id="contact-form">
+                            <noscript>
+                                <p class="form-note">This form needs JavaScript. You can email me directly at <a href="mailto:sagundevkota07@gmail.com">sagundevkota07@gmail.com</a>.</p>
+                            </noscript>
                             <div class="form-row">
                                 <div class="form-group">
                                     <label for="name">Name</label>
